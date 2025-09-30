@@ -3,23 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <title>Sorting Results</title>
+    <!-- Include Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Apply the Inter font globally for a modern look */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
 </head>
 <body class="bg-gray-900 text-gray-100 flex flex-col items-center justify-center min-h-screen p-4">
     <div class="container bg-gray-800 p-8 rounded-xl shadow-2xl w-full max-w-md text-center">
-        <h1 class="text-3xl font-light mb-6 text-green-400">
-            Sorting Complete
+        <h1 class="text-3xl font-light mb-8 text-green-400">
+            Analysis Complete
         </h1>
         
-        <p class="text-xl font-medium text-green-400 mb-8">
+        <!-- Display the comprehensive message from app.py -->
+        <p class="text-md text-gray-300 mb-6 font-light">
             {{ result_message }}
         </p>
+
+        <!-- Data Display Container -->
+        <div class="mb-10 p-6 bg-gray-700 rounded-xl border border-gray-600 shadow-lg">
+            <h2 class="text-2xl font-bold mb-5 text-white border-b border-gray-600 pb-3">Subject Data Breakdown</h2>
+            
+            <div class="space-y-4">
+                <!-- Dominant Emotion -->
+                <div class="flex justify-between items-center p-3 bg-gray-600/50 rounded-lg">
+                    <span class="text-lg font-medium text-green-400">Dominant Emotion:</span>
+                    <p class="text-3xl font-extrabold text-white">{{ emotion }}</p>
+                </div>
+                
+                <!-- Age Range -->
+                <div class="flex justify-between items-center p-3 bg-gray-600/30 rounded-lg">
+                    <span class="text-base font-medium text-gray-400">Age Range:</span>
+                    <p class="text-xl font-semibold text-gray-100">{{ age }}</p>
+                </div>
+                
+                <!-- Gender -->
+                <div class="flex justify-between items-center p-3 bg-gray-600/30 rounded-lg">
+                    <span class="text-base font-medium text-gray-400">Gender:</span>
+                    <p class="text-xl font-semibold text-gray-100">{{ gender }}</p>
+                </div>
+            </div>
+        </div>
         
-        <a href="/" class="inline-block bg-gray-700 text-gray-100 py-3 px-6 rounded-lg text-lg font-medium hover:bg-gray-600 transition duration-300 mt-4">
-            Upload Another Photo
+        <!-- Action button to return home -->
+        <a href="/" class="inline-block w-full bg-green-600 text-gray-900 py-3 rounded-lg text-xl font-semibold hover:bg-green-500 transition duration-300 shadow-md">
+            Analyze Another Photo
         </a>
-        
-       
     </div>
 </body>
 </html>
