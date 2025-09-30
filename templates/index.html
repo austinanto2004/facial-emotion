@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Emotion Photo Sorter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom style for smoother file input transition */
+        .file-upload-wrapper {
+            transition: all 0.3s;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 flex flex-col items-center justify-center min-h-screen p-4">
+    <div class="container bg-gray-800 p-8 rounded-xl shadow-2xl w-full max-w-md text-center">
+        <h1 class="text-3xl font-light mb-6 text-green-400">
+            Emotion Photo Sorter
+        </h1>
+        <p class="text-gray-400 mb-8">
+            Upload a single JPG/PNG photo to sort it by the dominant facial emotion.
+        </p>
+        
+        <div id="image-preview-container" class="mb-6 hidden">
+            <img id="image-preview" src="#" alt="Uploaded Image Preview" 
+                 class="max-h-64 max-w-full mx-auto rounded-lg border border-gray-600 object-contain">
+        </div>
+        <form method="post" enctype="multipart/form-data">
+            
+            <div class="file-upload-wrapper mb-6 p-6 border-2 border-dashed border-green-500/50 rounded-lg cursor-pointer hover:bg-green-500/10">
+                <label for="file-input" class="upload-label block text-lg font-medium text-green-400 cursor-pointer">
+                    Click to browse or drag and drop a photo
+                </label>
+                <input type="file" name="file" id="file-input" accept="image/png, image/jpeg, image/jpg" required class="hidden">
+            </div>
+            
+            <button type="submit" class="w-full bg-green-600 text-gray-900 py-3 rounded-lg text-xl font-semibold hover:bg-green-500 transition duration-300 shadow-md">
+                Analyze & Sort
+            </button>
+        </form>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('file-input');
+        const uploadLabel = document.querySelector('.upload-label');
+        const previewContainer = document.getElementById('image-preview-container');
+        const previewImage = document.getElementById('image-preview');
+
+        fileInput.onchange = function () {
+            // 1. Update the label text with the file name
+            const file = this.files[0];
+            const fileName = file ? file.name : 'Click to browse or drag and drop a photo';
+            uploadLabel.textContent = fileName;
+
+            // 2. Display the live image preview
+            if (file) {
+                // Use FileReader to read the contents of the image file
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewImage.src = e.target.result; // Set the image source to the file data
+                    previewContainer.classList.remove('hidden'); // Show the preview container
+                };
+                reader.readAsDataURL(file); // Read the file as a data URL
+            } else {
+                previewContainer.classList.add('hidden'); // Hide if no file selected
+            }
+        };
+    </script>
+</body>
+</html>
